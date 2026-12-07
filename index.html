@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CLT ou PJ: qual vaga vale mais?</title>
+<meta name="description" content="Compare uma vaga CLT com uma proposta PJ. Calcula INSS, Imposto de Renda, Simples Nacional, 13º, férias e FGTS pelas regras de 2026 e explica qual rende mais.">
+<meta name="theme-color" content="#1f6f8b">
+<meta property="og:title" content="CLT ou PJ: qual vaga vale mais?">
+<meta property="og:description" content="Calculadora gratuita que compara CLT e PJ com as regras de 2026 e explica o resultado.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f8b'/%3E%3Cpath d='M16 6v18M8 11h16M8 11l-3 8h6zM24 11l-3 8h6z' stroke='%23fff' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#FAFAFA;--card:#FFFFFF;--field:#F4F4F5;--ink:#171717;--mut:#525252;--faint:#737373;--line:rgba(23,23,23,.10);--leader:rgba(23,23,23,.28);--clt:#1F6F8B;--pj:#C77A0A;--ease:cubic-bezier(.22,1,.36,1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141415;--card:#19191B;--field:#232325;--ink:#EDEDED;--mut:#A1A1A6;--faint:#85858B;--line:rgba(237,237,237,.10);--leader:rgba(237,237,237,.28);--clt:#5BB4D1;--pj:#F0A640;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141415;--card:#19191B;--field:#232325;--ink:#EDEDED;--mut:#A1A1A6;--faint:#85858B;--line:rgba(237,237,237,.10);--leader:rgba(237,237,237,.28);--clt:#5BB4D1;--pj:#F0A640;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;font-weight:500;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 24px 56px;display:flex;flex-direction:column;gap:32px}
+h1{font-size:clamp(1.75rem,3.5vw,2.25rem);line-height:1.15}
+.lead{margin:8px 0 0;color:var(--mut);font-size:1.125rem;line-height:1.55;max-width:60ch}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bg);padding:8px 0;margin:-8px 0}
+.tg,.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit;font-weight:500;cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.btn{min-height:44px;padding:0 20px}
+.tg:hover,.btn:hover{border-color:var(--faint)}
+.tg:active,.btn:active{transform:scale(.98)}
+.tg:focus-visible,.btn:focus-visible,.in:focus-within,select:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tg svg{transition:transform .16s var(--ease)}
+.tg[aria-expanded="false"] svg{transform:rotate(180deg)}
+.themebtn{margin-left:auto}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-size:.8125rem;color:var(--mut)}
+.layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+.panel{flex:1 1 320px;max-width:380px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:24px}
+.panel fieldset+fieldset{padding-top:24px;background:linear-gradient(var(--line),var(--line)) top/100% 1px no-repeat}
+@media(max-width:860px){.panel{max-width:none;flex-basis:100%}}
+main{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px}
+@media(max-width:860px){main{flex-basis:100%}}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+legend{float:left;width:100%;padding:0;margin:0;display:flex;align-items:center;gap:12px;font:500 1.25rem/1.2 "Bricolage Grotesque","Instrument Sans",sans-serif}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.f{display:flex;flex-direction:column;gap:8px;font-weight:500;font-size:.9375rem}
+.in{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:48px;font-weight:400}
+.in>span{color:var(--mut)}
+.in input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);height:100%;outline:0}
+select{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 12px;height:48px;font:inherit;font-weight:400;color:var(--ink)}
+small.h{font-weight:400;color:var(--faint);font-size:.8125rem;line-height:20px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:.9375rem}
+.chk input{margin:2px 0 0;width:20px;height:20px;flex:none}
+.adv{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.adv>div{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+.at{display:flex;flex-direction:column}
+.at b{font-weight:500}.at span{font-size:.875rem;color:var(--faint)}
+.chev{flex:none;color:var(--faint);transition:transform .16s var(--ease)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.verdict{padding:32px;display:flex;flex-direction:column;gap:24px}
+.sm{font-size:.9375rem}.mut{color:var(--faint)}
+.vh{font-size:clamp(2rem,5vw,2.75rem);line-height:1.08;margin:12px 0}
+@media(min-width:800px){.vh{letter-spacing:-.02em}}
+.vsub{margin:0;font-size:1.125rem;line-height:1.55;color:var(--mut);max-width:60ch}
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar .t{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:8px}
+.t span:last-child{font-variant-numeric:tabular-nums}
+.track{height:28px;background:var(--field);border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.vfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:24px}
+.vfoot p{margin:0;font-size:1rem;max-width:46ch}
+#sumbox{width:100%;min-height:112px;font:inherit;font-size:.875rem;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px}
+.warn{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.875rem}
+.side .sh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px}
+.side h2{display:flex;align-items:center;gap:12px;font-size:1.25rem;line-height:1.2}
+.side .st{font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.side .accs{border-top:1px solid var(--line)}
+.accs{overflow:hidden}
+.acc+.acc{border-top:1px solid var(--line)}
+.acc summary{min-height:64px;padding:16px 24px;border-radius:0}
+.acc .at b{font-size:1rem}
+.ab{padding:4px 24px 24px}
+.ln{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:8px 0;font-size:.9375rem}
+.ln span{display:flex;flex:1;min-width:0;align-items:baseline;gap:8px;color:var(--mut)}
+.ln span::after{content:"";flex:1;min-width:16px;border-bottom:1px dotted var(--leader);transform:translateY(-3px)}
+.ln b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ln.tot{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;font-size:1rem}
+.ln.tot span{color:var(--ink)}.ln.tot span::after{display:none}
+.ab p{margin:0 0 12px;max-width:70ch}.ab p:last-child{margin:0}
+.ab ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:70ch}
+.fine{margin:0;font-size:.8125rem;color:var(--faint);max-width:80ch}
+@media(max-width:560px){.wrap{padding:24px 16px 40px}.verdict{padding:20px}.side .sh{padding:16px}.acc summary{padding:12px 16px}.ab{padding:4px 16px 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.topbar{display:none!important}:root{--bg:#fff!important;--card:#fff!important;--field:#fff!important;--ink:#171717!important;--mut:#525252!important;--faint:#737373!important;--line:rgba(23,23,23,.2)!important;--leader:rgba(23,23,23,.4)!important}.panel,.btn,#sumbox{display:none!important}.acc>.ab{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Vaga CLT ou PJ: qual rende mais?</h1>
+<p class="lead">Preencha o essencial e o resultado aparece ao lado. Use a seta abaixo para esconder os dados e ficar só com o relatório. Deixe o salário CLT ou a nota PJ em branco para descobrir o valor de equilíbrio.</p>
+</header>
+
+<div class="topbar">
+<button type="button" class="tg" id="tg" aria-expanded="true" aria-controls="form"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5-5 5 5"/></svg><span id="tgt">Esconder dados</span></button>
+<div class="pills" id="pills" hidden aria-label="Dados informados"></div>
+<button type="button" class="tg themebtn" id="theme"></button>
+</div>
+
+<div class="layout">
+<form class="panel" id="form" onsubmit="return false" aria-label="Dados das duas propostas">
+<fieldset>
+<legend><span class="dot" style="background:var(--clt)"></span>Vaga CLT</legend>
+<label class="f">Salário bruto por mês<small class="h" id="inssg" aria-live="polite"></small><span class="in"><span>R$</span><input id="g" data-money type="text" inputmode="decimal" value="8.000" autocomplete="off" aria-describedby="inssg"></span></label>
+<label class="f">Benefícios pagos pela empresa<small class="h">Vale-refeição, plano de saúde, auxílios. Só o que você usaria.</small><span class="in"><span>R$</span><input id="ben" data-money type="text" inputmode="decimal" value="1.000" autocomplete="off"></span></label>
+<label class="f">Descontos extras na folha<small class="h">Vale-transporte, coparticipação, mensalidade do plano</small><span class="in"><span>R$</span><input id="desc" data-money type="text" inputmode="decimal" value="300" autocomplete="off"></span></label>
+</fieldset>
+<fieldset>
+<legend><span class="dot" style="background:var(--pj)"></span>Proposta PJ</legend>
+<label class="f">Valor da nota por mês<span class="in"><span>R$</span><input id="f" data-money type="text" inputmode="decimal" value="12.000" autocomplete="off"></span></label>
+<label class="f">Meses sem faturar no ano<small class="h">Férias e pausas</small><span class="in"><input id="off" type="text" inputmode="numeric" value="1" autocomplete="off"></span></label>
+<details class="adv">
+<summary><span class="at"><b>Mais ajustes do PJ</b><span>Contador, custos, regime e impostos</span></span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></summary>
+<div>
+<label class="f">Contador por mês<span class="in"><span>R$</span><input id="cont" data-money type="text" inputmode="decimal" value="400" autocomplete="off"></span></label>
+<label class="f">Outros custos por mês<small class="h">Plano de saúde próprio, sistemas</small><span class="in"><span>R$</span><input id="out" data-money type="text" inputmode="decimal" value="700" autocomplete="off"></span></label>
+<label class="f">Benefícios pagos pelo contratante<small class="h">Se ele paga algum ao PJ</small><span class="in"><span>R$</span><input id="benpj" data-money type="text" inputmode="decimal" value="0" autocomplete="off"></span></label>
+<label class="f">Regime tributário
+<select id="reg">
+<option value="auto">Automático: o mais barato</option>
+<option value="a3">Simples Anexo III (com fator R)</option>
+<option value="a5">Simples Anexo V</option>
+<option value="mei">MEI</option>
+<option value="lp">Lucro Presumido</option>
+</select></label>
+<label class="f" id="issw" hidden>ISS do município (%)<small class="h">Só entra no Lucro Presumido. No Simples, o ISS já está na guia.</small><span class="in"><input id="iss" type="text" inputmode="decimal" value="3" autocomplete="off"></span></label>
+<label class="chk" id="retwrap" hidden><input id="ret" type="checkbox" checked><span>Aplicar retenção de 10% sobre dividendos acima de R$ 50 mil por mês<small class="h" style="display:block">Há disputa judicial para empresas do Simples. Desmarque para ver o cenário sem ela.</small></span></label>
+</div>
+</details>
+</fieldset>
+<fieldset>
+<legend><span class="dot" style="background:var(--faint)"></span>Para os dois lados</legend>
+<label class="f">Dependentes no Imposto de Renda<small class="h">Entra no cálculo da CLT e do pró-labore do PJ</small><span class="in"><input id="dep" type="text" inputmode="numeric" value="0" autocomplete="off"></span></label>
+</fieldset>
+</form>
+
+<main id="res" aria-live="polite"></main>
+</div>
+<noscript><p class="card" style="padding:16px">Esta calculadora precisa de JavaScript ativado no navegador.</p></noscript>
+</div>
+
+<script>
+const INSS=[[1621,.075],[2902.84,.09],[4354.27,.12],[8475.55,.14]];
+const IRT=[[2428.80,0,0],[2826.65,.075,182.16],[3751.05,.15,394.16],[4664.68,.225,675.49],[Infinity,.275,908.73]];
+const A3=[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]];
+const A5=[[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]];
+const MIN=1621,TETO=8475.55,MEI_DAS=86.05,MEI_LIM=81000;
+const $=id=>document.getElementById(id);
+const R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const P=v=>(v*100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const num=id=>{const raw=String($(id).value||'').trim().replace(/[^0-9.,]/g,'');const v=parseFloat(raw.replace(/\./g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
+
+function inss(s){let t=0,p=0;for(const[l,a]of INSS){if(s>p){t+=(Math.min(s,l)-p)*a;p=l}}return t}
+function irrf(g,i,dep){
+  const ded=Math.max(i+dep*189.59,607.20),base=Math.max(0,g-ded);
+  let tax=0;for(const[l,a,d]of IRT){if(base<=l){tax=Math.max(0,base*a-d);break}}
+  let red=0;if(g<=5000)red=312.89;else if(g<=7350)red=Math.max(0,978.62-0.133145*g);
+  return Math.max(0,tax-Math.min(red,tax));
+}
+function cltBase(g,ben,desc,dep){
+  const net=x=>{const i=inss(x);return x-i-irrf(x,i,dep)};
+  const m=net(g),ferM=(net(g*4/3)-m)/12,decM=m/12,fgts=.08*g*(13+1/3)/12;
+  return{g,m,decM,ferM,fgts,ben,desc,inss:inss(g),ir:irrf(g,inss(g),dep),total:m-desc+decM+ferM+fgts+ben};
+}
+function simples(rbt,t){if(rbt<=0)return 0;for(const[l,a,d]of t){if(rbt<=l)return Math.max(0,(rbt*a-d)/rbt)}return t[t.length-1][1]}
+function pjBase(fat,off,reg,cont,out,ben,dep){
+  const rev=fat*(12-off),mo=rev/12;let das,pl=0,label;
+  if(reg==='mei'){das=MEI_DAS*12;label='MEI'}
+  else if(reg==='a3'){pl=Math.min(mo,Math.max(MIN,.28*mo));das=rev*simples(rev,A3);label='Simples Nacional, Anexo III (com fator R)'}
+  else{pl=Math.min(mo,MIN);das=rev*simples(rev,A5);label='Simples Nacional, Anexo V'}
+  const ip=Math.min(pl,TETO)*.11,ir=pl>0?irrf(pl,ip,dep):0;
+  const net=rev-das-12*(ip+ir)-12*(cont+out)+12*ben;
+  return{label,rev,mo,das:das/12,ip,ir,cont,out,ben,pl,total:net/12,tax:(das+12*(ip+ir))/rev};
+}
+function pj(fat,off,reg,cont,out,ben,dep){
+  const rev=fat*(12-off);let note='';
+  if(rev>4800000&&reg!=='lp'){note='O faturamento anual passa de R$ 4,8 milhões, limite do Simples Nacional. Usei o Lucro Presumido no lugar.';reg='lp'}
+  if(reg==='mei'&&rev>MEI_LIM){note='O faturamento anual passa de R$ 81.000, limite do MEI. Usei o Simples Nacional no lugar.';reg='auto'}
+  if(reg!=='auto')return Object.assign(pjOne(fat,off,reg,cont,out,ben,dep),{note});
+  const c=[pjOne(fat,off,'a3',cont,out,ben,dep),pjOne(fat,off,'a5',cont,out,ben,dep),pjOne(fat,off,'lp',cont,out,ben,dep)];
+  if(rev<=MEI_LIM)c.push(pjOne(fat,off,'mei',cont,out,ben,dep));
+  c.sort((a,b)=>b.total-a.total);return Object.assign(c[0],{note});
+}
+const X={iss:.03,ret:true};
+function irpfm(inc,paid){const r=Math.min(.10,Math.max(0,inc/60000-10)/100);return Math.max(0,inc*r-paid)}
+function clt(g,ben,desc,dep){
+  const c=cltBase(g,ben,desc,dep);
+  c.extra=irpfm(g*(13+1/3),12*c.ir+irrf(g*4/3,inss(g*4/3),dep))/12;
+  c.total-=c.extra;return c;
+}
+function lpBase(fat,off,cont,out,ben,dep){
+  const rev=fat*(12-off),mo=rev/12,pl=Math.min(mo,MIN),pat=pl*.2,bm=mo*.32;
+  const tx=mo*(X.iss+.0365)+bm*.24+Math.max(0,bm-20000)*.10;
+  const ip=Math.min(pl,TETO)*.11,ir=pl>0?irrf(pl,ip,dep):0;
+  return{label:'Lucro Presumido',taxLabel:'Impostos do Lucro Presumido',rev,mo,das:tx,ip,ir,pat,cont,out,ben,pl,total:mo-tx-pat-ip-ir-cont-out+ben,tax:rev>0?12*(tx+pat+ip+ir)/rev:0};
+}
+function pjOne(fat,off,reg,cont,out,ben,dep){
+  const b=reg==='lp'?lpBase(fat,off,cont,out,ben,dep):pjBase(fat,off,reg,cont,out,ben,dep);
+  b.taxLabel=b.taxLabel||(reg==='mei'?'MEI (guia fixa)':'Simples Nacional (guia DAS)');b.pat=b.pat||0;
+  b.div=reg==='mei'?0:Math.max(0,b.mo-b.das-b.cont-b.out-b.pl-b.pat);
+  b.divTax=(X.ret&&b.div>50000)?b.div*.10:0;
+  b.extra=reg==='mei'?0:irpfm(12*(b.pl+b.div),12*(b.ir+b.divTax))/12;
+  b.total-=b.divTax+b.extra;
+  if(b.rev>0)b.tax+=12*(b.divTax+b.extra)/b.rev;
+  return b;
+}
+function breakeven(target,off,reg,cont,out,ben,dep){
+  let lo=0,hi=Math.max(target*8,1000);
+  for(let i=0;i<50;i++){const m=(lo+hi)/2;pj(m,off,reg,cont,out,ben,dep).total<target?lo=m:hi=m}
+  return hi;
+}
+const row=(a,b,cls='')=>`<div class="row ${cls}"><span>${a}</span><b>${b}</b></div>`;
+
+
+const OPEN=new Set();
+let LAST=null;
+const line=(a,b,c='')=>`<div class="ln ${c}"><span>${a}</span><b>${b}</b></div>`;
+const chev='<svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>';
+const acc=(k,t,s,body)=>`<details class="acc" data-k="${k}"${OPEN.has(k)?' open':''}><summary><span class="at"><b>${t}</b><span>${s}</span></span>${chev}</summary><div class="ab">${body}</div></details>`;
+
+function render(){
+  const gv=num('g'),fv=num('f');
+  const dep=Math.floor(num('dep')),off=Math.min(11,num('off'));
+  const reg=$('reg').value;X.iss=num('iss')/100;X.ret=$('ret').checked;
+  $('inssg').hidden=!gv;$('inssg').textContent=gv?`INSS descontado: ${R(inss(gv))} (${P(inss(gv)/gv)} do bruto)${gv>TETO?', no teto do INSS':''}`:'';
+  if(!gv&&!fv){
+    LAST=null;$('issw').hidden=reg!=='lp';$('retwrap').hidden=true;pills();
+    $('res').innerHTML='<section class="card verdict"><h2 class="vh" style="font-size:1.75rem">Preencha uma ou as duas propostas</h2><p class="vsub">Informe o salário bruto da vaga CLT, o valor da nota do PJ, ou os dois. Com só um lado preenchido, calculamos o valor do outro lado que empata.</p></section>';
+    return;
+  }
+  if(gv&&!fv){
+    const C0=clt(gv,num('ben'),num('desc'),dep);
+    const be0=Math.ceil(breakeven(C0.total,off,reg,num('cont'),num('out'),num('benpj'),dep));
+    LAST=null;$('issw').hidden=reg!=='lp';$('retwrap').hidden=true;pills();
+    $('res').innerHTML=`<section class="card verdict" aria-labelledby="vd">
+     <div><p class="sm mut" style="margin:0">Só a CLT foi preenchida</p>
+     <h2 class="vh" id="vd">Nota PJ de equilíbrio: ${R(be0)} por mês</h2>
+     <p class="vsub">Com essa nota, o PJ rende o mesmo que a vaga CLT de ${R(C0.g)} bruto (${R(C0.total)} por mês equivalente, já com 13º, férias, FGTS e benefícios). Acima disso o PJ compensa o risco; abaixo, a CLT paga melhor.</p></div>
+     <div class="vfoot"><button type="button" class="btn" id="use" data-for="f" data-v="${be0}">Usar ${R(be0)} como nota PJ</button></div></section>`;
+    return;
+  }
+  if(!gv&&fv){
+    const J0=pj(fv,off,reg,num('cont'),num('out'),num('benpj'),dep);
+    const t=J0.total,bn=num('ben'),ds=num('desc');
+    let gb=0;
+    if(clt(1,bn,ds,dep).total<t){let lo=0,hi=Math.max(t*4,1000);for(let i=0;i<60;i++){const m=(lo+hi)/2;clt(m,bn,ds,dep).total<t?lo=m:hi=m}gb=Math.ceil(hi)}
+    LAST=null;$('issw').hidden=J0.label!=='Lucro Presumido';$('retwrap').hidden=!(J0.div>50000);pills();
+    $('res').innerHTML=gb>0?`<section class="card verdict" aria-labelledby="vd">
+     <div><p class="sm mut" style="margin:0">Só o PJ foi preenchido</p>
+     <h2 class="vh" id="vd">Salário CLT de equilíbrio: ${R(gb)} bruto</h2>
+     <p class="vsub">Para a CLT render o mesmo que esse PJ (${R(t)} por mês equivalente, com nota de ${R(fv)} no regime ${J0.label}), o salário bruto teria de ser de ${R(gb)}, considerando os benefícios e descontos informados na CLT.</p></div>
+     <div class="vfoot"><button type="button" class="btn" id="use" data-for="g" data-v="${gb}">Usar ${R(gb)} como salário CLT</button></div></section>`
+    :`<section class="card verdict"><h2 class="vh" style="font-size:1.75rem">Os benefícios já cobrem o PJ</h2><p class="vsub">Os benefícios informados na CLT já superam o resultado do PJ (${R(t)} por mês), mesmo com salário zero.</p></section>`;
+    return;
+  }
+  const C=clt(gv,num('ben'),num('desc'),dep);
+  const J=pj(fv,off,reg,num('cont'),num('out'),num('benpj'),dep);
+  $('issw').hidden=J.label!=='Lucro Presumido';
+  $('retwrap').hidden=!(J.div>50000);
+  const diff=J.total-C.total,pct=C.total>0?diff/C.total:0;
+  const be=breakeven(C.total,off,reg,num('cont'),num('out'),num('benpj'),dep);
+  let head,sub;
+  if(pct>=.20){head=`PJ rende ${R(diff)} a mais por mês`;sub=`É ${P(pct)} acima da CLT, uma folga grande. A diferença cobre bem a falta de FGTS, seguro-desemprego e estabilidade.`}
+  else if(pct>=.08){head=`PJ rende ${R(diff)} a mais por mês`;sub=`É ${P(pct)} acima da CLT, uma margem moderada. Vale a pena se você tem reserva de emergência e aceita ficar sem FGTS e seguro-desemprego.`}
+  else if(pct>-.08){head='Empate técnico: a CLT leva pela segurança';sub=`A diferença é de só ${R(Math.abs(diff))} por mês. Com valores tão próximos, os direitos da CLT pesam mais que o ganho de ser PJ.`}
+  else{head=`CLT rende ${R(-diff)} a mais por mês`;sub=`É ${P(-pct)} acima do PJ, além da proteção trabalhista.`}
+  const mx=Math.max(C.total,J.total,1);
+  LAST={C,J,head,sub};
+
+  const whyC=[],whyP=[];
+  whyC.push(`O bruto de ${R(C.g)} vira ${R(C.m)} depois de INSS e Imposto de Renda, antes dos descontos extras. Por outro lado, 13º, férias e FGTS somam ${R(C.decM+C.ferM+C.fgts)} por mês${C.ben?`, e os benefícios mais ${R(C.ben)}`:''}.`);
+  if(C.extra)whyC.push(`A renda anual passa de R$ 600 mil e ativa a tributação mínima da Lei 15.270: estimativa de ${R(C.extra)} por mês, a pagar na declaração anual.`);
+  whyP.push(`De ${R(J.mo)} por mês na média (${J.label}), sobram ${R(J.total)}: impostos e contribuições levam ${P(J.tax)} do faturamento, e contador e custos, ${R(J.cont+J.out)}.`);
+  if(J.label.includes('III'))whyP.push(`O Anexo III vale porque o pró-labore é de pelo menos 28% do faturamento (${R(J.pl)} por mês), o chamado fator R.`);
+  if(J.label.includes('Anexo V'))whyP.push(`No Anexo V o pró-labore fica no mínimo, mas a alíquota é maior que a do Anexo III.`);
+  if(J.label==='MEI')whyP.push(`No MEI você paga uma guia fixa de cerca de ${R(MEI_DAS)} por mês. Confira se a atividade é permitida e se o contratante aceita MEI.`);
+  if(J.label==='Lucro Presumido')whyP.push(`O Lucro Presumido taxa uma margem presumida de 32% do faturamento, mais PIS, Cofins e ISS de ${P(X.iss)}, com 20% de INSS patronal sobre o pró-labore. Costuma compensar só com faturamento alto.`);
+  if(J.divTax)whyP.push(`O lucro distribuído passa de R$ 50 mil por mês (${R(J.div)}), então entra a retenção de 10% sobre o valor inteiro: ${R(J.divTax)} por mês. É um degrau, não um imposto só sobre o excedente. Retirar menos por mês evita o degrau; combine com seu contador.`);
+  if(J.extra)whyP.push(`A renda anual passa de R$ 600 mil e ativa a tributação mínima da Lei 15.270: estimativa de ${R(J.extra)} por mês, a pagar na declaração anual.`);
+
+  const linesC=`<div>
+    ${line('Salário bruto',R(C.g))}
+    ${line('INSS','− '+R(C.inss))}
+    ${line('Imposto de Renda','− '+R(C.ir))}
+    ${C.desc?line('Descontos extras','− '+R(C.desc)):''}
+    ${line('13º, média mensal','+ '+R(C.decM))}
+    ${line('Férias com 1/3, média','+ '+R(C.ferM))}
+    ${line('FGTS depositado','+ '+R(C.fgts))}
+    ${C.ben?line('Benefícios','+ '+R(C.ben)):''}
+    ${C.extra?line('IR mínimo anual (estimado)','− '+R(C.extra)):''}
+    ${line('Total equivalente',R(C.total),'tot')}
+   </div>`;
+  const linesP=`<div>
+    ${line('Faturamento, média mensal',R(J.mo))}
+    ${line(J.taxLabel,'− '+R(J.das))}
+    ${J.pl?line('INSS do pró-labore','− '+R(J.ip)):''}
+    ${J.pl?line('IR do pró-labore',J.ir?'− '+R(J.ir):'R$ 0'):''}
+    ${J.pat?line('INSS patronal (20% do pró-labore)','− '+R(J.pat)):''}
+    ${J.divTax?line('Retenção de 10% sobre dividendos','− '+R(J.divTax)):''}
+    ${J.extra?line('IR mínimo anual (estimado)','− '+R(J.extra)):''}
+    ${line('Contador e custos','− '+R(J.cont+J.out))}
+    ${J.ben?line('Benefícios do contratante','+ '+R(J.ben)):''}
+    ${line('13º, férias e FGTS','R$ 0')}
+    ${line('Total equivalente',R(J.total),'tot')}
+   </div>`;
+  const itemsC=['Seguro-desemprego e multa de 40% do FGTS só existem na CLT.'];
+  const itemsP=['Doença, licença e pausas no PJ significam faturamento zero.','Com pró-labore baixo, a aposentadoria futura é menor.','Horário fixo e exclusividade podem caracterizar vínculo CLT.'];
+  const why=(w,it)=>w.map(t=>`<p>${t}</p>`).join('')+`<p><b>O que os números não mostram</b></p><ul>${it.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+  const side=(k,color,title,total,lines,w,it)=>`<section class="card side" aria-labelledby="h-${k}"><div class="sh"><h2 id="h-${k}"><span class="dot" style="background:${color}"></span>${title}</h2><b class="st">${R(total)} por mês</b></div><div class="accs">${acc(k+'c','Ver a conta, linha por linha','Do que entra até o valor equivalente',lines)}${acc(k+'w','Por que deu esse valor','Explicação e o que os números não mostram',why(w,it))}</div></section>`;
+
+  $('res').innerHTML=`
+  <section class="card verdict" aria-labelledby="vd">
+   <div><p class="sm mut" style="margin:0">Resultado com os dados ao lado</p>
+   <h2 class="vh" id="vd">${head}</h2><p class="vsub">${sub}</p></div>
+   <div class="bars">
+    <div class="bar"><div class="t"><span>CLT</span><span>${R(C.total)} por mês</span></div><div class="track"><div class="fill" style="width:${Math.max(0,C.total)/mx*100}%;background:var(--clt)"></div></div></div>
+    <div class="bar"><div class="t"><span>PJ</span><span>${R(J.total)} por mês</span></div><div class="track"><div class="fill" style="width:${Math.max(0,J.total)/mx*100}%;background:var(--pj)"></div></div></div>
+    <p class="sm mut" style="margin:0">Valores equivalentes por mês, já com 13º, férias, FGTS e benefícios na CLT e com impostos e custos no PJ</p>
+   </div>
+   ${J.note?`<div class="warn">${J.note}</div>`:''}
+   <div class="vfoot"><p>Para empatar com essa CLT, a nota PJ precisa ser de <b>${R(be)} por mês</b>.</p><button type="button" class="btn" id="cp">Copiar resumo</button></div>
+   <textarea id="sumbox" hidden readonly aria-label="Resumo para copiar"></textarea>
+  </section>
+  ${side('c','var(--clt)','Vaga CLT',C.total,linesC,whyC,itemsC)}
+  ${side('p','var(--pj)','Proposta PJ',J.total,linesP,whyP,itemsP)}
+  <p class="fine">Estimativa educativa com as regras de 2026 de INSS, Imposto de Renda (com a redução da Lei 15.270/2025) e Simples Nacional. O Lucro Presumido usa a margem de 32% de serviços em geral. A retenção de 10% sobre dividendos acima de R$ 50 mil é contestada na Justiça para optantes do Simples. O IR mínimo anual é uma estimativa simplificada. Não cobre Lucro Real, Anexo IV nem atividades com regras próprias. Não substitui contador nem advogado trabalhista. Seus dados ficam no seu navegador e não são enviados a lugar nenhum.</p>`;
+  pills();
+}
+
+const sumTxt=()=>{const{C,J,head,sub}=LAST;return `CLT ou PJ (estimativa com regras de 2026)
+${head}. ${sub}
+CLT: ${R(C.total)} por mês equivalente, com salário bruto de ${R(C.g)}.
+PJ: ${R(J.total)} por mês equivalente, com nota de ${R(num('f'))} por mês (${J.label}).`};
+
+function pills(){
+  const p=$('pills'),open=$('tg').getAttribute('aria-expanded')==='true';
+  if(open||!LAST){p.hidden=true;return}
+  const{C,J}=LAST;
+  p.innerHTML=`<span class="pill">CLT: ${R(C.g)} bruto</span><span class="pill">PJ: nota de ${R(num('f'))}</span><span class="pill">${J.label}</span>`;
+  p.hidden=false;
+}
+$('tg').addEventListener('click',()=>{
+  const open=$('tg').getAttribute('aria-expanded')==='true';
+  $('tg').setAttribute('aria-expanded',String(!open));
+  $('form').hidden=open;
+  $('tgt').textContent=open?'Mostrar dados':'Esconder dados';
+  pills();
+});
+$('res').addEventListener('click',e=>{
+  const b=e.target.closest('#use');if(!b)return;
+  const el=$(b.dataset.for);el.value=Number(b.dataset.v).toLocaleString('pt-BR');
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+});
+document.querySelectorAll('#form input,#form select').forEach(e=>{e.addEventListener('input',render);e.addEventListener('change',render)});
+document.querySelectorAll('[data-money]').forEach(e=>e.addEventListener('blur',()=>{const n=num(e.id);e.value=n?n.toLocaleString('pt-BR',{maximumFractionDigits:2}):'0'}));
+$('res').addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.k){d.open?OPEN.add(d.dataset.k):OPEN.delete(d.dataset.k)}},true);
+$('res').addEventListener('click',async e=>{
+  if(e.target.id!=='cp'||!LAST)return;
+  const t=sumTxt();let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){}
+  if(ok){e.target.textContent='Resumo copiado'}
+  else{const b=$('sumbox');b.hidden=false;b.value=t;b.select();e.target.textContent='Copie o texto abaixo'}
+});
+const rootEl=document.documentElement,mq=window.matchMedia?matchMedia('(prefers-color-scheme:dark)'):null;
+const isDark=()=>rootEl.dataset.theme?rootEl.dataset.theme==='dark':!!(mq&&mq.matches);
+const ico=(p)=>`<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const MOON=ico('<path d="M16.5 12.2A6.5 6.5 0 0 1 7.8 3.5a6.5 6.5 0 1 0 8.7 8.7z"/>');
+const SUN=ico('<circle cx="10" cy="10" r="3.5"/><path d="M10 2.5V4M10 16v1.5M2.5 10H4M16 10h1.5M4.7 4.7l1 1M14.3 14.3l1 1M4.7 15.3l1-1M14.3 5.7l1-1"/>');
+function paintTheme(){const d=isDark(),b=$('theme');b.innerHTML=(d?SUN:MOON)+'<span>'+(d?'Modo claro':'Modo escuro')+'</span>';b.setAttribute('aria-label',d?'Mudar para o modo claro':'Mudar para o modo escuro')}
+try{const sv=localStorage.getItem('clt-pj-theme');if(sv==='dark'||sv==='light')rootEl.dataset.theme=sv}catch(_){}
+$('theme').addEventListener('click',()=>{const n=isDark()?'light':'dark';rootEl.dataset.theme=n;try{localStorage.setItem('clt-pj-theme',n)}catch(_){}paintTheme()});
+if(mq&&mq.addEventListener)mq.addEventListener('change',paintTheme);
+paintTheme();
+render();
+</script>
+</body>
+</html>
